@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Magic Letter Train – Find the Missing Letter (Square)!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Fredoka', 'Quicksand', cursive, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    /* Keyframe Animations */
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes floatSmoke {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; }
+      50% { opacity: 0.6; }
+      100% { transform: translate(-35px, -55px) scale(1.7); opacity: 0; }
+    }
+
+    @keyframes trainBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255,235,59,0.9)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(255,235,59,1)); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-14px) rotate(-8deg); }
+      40%, 80% { transform: translateX(14px) rotate(8deg); }
+    }
+
+    @keyframes flowerDance {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes rabbitHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px) scaleY(1.08); }
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+      70% { transform: scale(1.4) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes trophyFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* Animation Utility Classes */
+    .spinning-wheels .wheel {
+      animation: wheelSpin 0.55s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .train-bouncing {
+      animation: trainBounce 1.1s ease-in-out infinite;
+    }
+
+    .smoke-puff {
+      animation: floatSmoke 2s linear infinite;
+      transform-origin: center;
+    }
+    .smoke-puff-2 { animation-delay: 0.6s; }
+    .smoke-puff-3 { animation-delay: 1.2s; }
+
+    .wiggle-anim {
+      animation: wiggle 0.5s ease-in-out;
+    }
+
+    .flower-anim {
+      animation: flowerDance 1.8s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .rabbit-anim {
+      animation: rabbitHop 1.4s ease-in-out infinite;
+    }
+
+    .pulsing-slot {
+      animation: pulseGlow 1.4s infinite ease-in-out;
+    }
+
+    .trophy-anim {
+      animation: trophyFloat 3s ease-in-out infinite;
+    }
+
+    .loco-eye {
+      animation: eyeBlink 4s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Smooth Parallax World Movement */
+    .bg-moving {
+      transition: transform 2.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Fireworks & Celebration Canvas Layer */
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Reduced Motion Mode Guard */
+    .reduced-motion * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Tactile Custom Gradient Letter Choice Buttons */
+    .btn-choice {
+      background: linear-gradient(180deg, #FF9900 0%, #FF6600 100%);
+      box-shadow: 0 8px 0 #CC5200, 0 12px 20px rgba(0,0,0,0.25);
+      transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
+    }
+    .btn-choice:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #CC5200, 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-choice-blue {
+      background: linear-gradient(180deg, #33CCFF 0%, #0099FF 100%);
+      box-shadow: 0 8px 0 #0077CC, 0 12px 20px rgba(0,0,0,0.25);
+    }
+    .btn-choice-blue:active {
+      box-shadow: 0 2px 0 #0077CC, 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-choice-green {
+      background: linear-gradient(180deg, #66EE66 0%, #22BB22 100%);
+      box-shadow: 0 8px 0 #118811, 0 12px 20px rgba(0,0,0,0.25);
+    }
+    .btn-choice-green:active {
+      box-shadow: 0 2px 0 #118811, 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-choice-purple {
+      background: linear-gradient(180deg, #E066FF 0%, #9933CC 100%);
+      box-shadow: 0 8px 0 #660099, 0 12px 20px rgba(0,0,0,0.25);
+    }
+    .btn-choice-purple:active {
+      box-shadow: 0 2px 0 #660099, 0 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-sky-300 h-screen w-screen overflow-hidden select-none flex flex-col justify-between relative">
+
+  <!-- Fullscreen Fireworks & Celebration Particle Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- TOP BAR / HEADER CONTROL PANEL -->
+  <header class="relative z-30 w-full px-3 py-2 flex items-center justify-between bg-white/50 backdrop-blur-md border-b-4 border-white/75 shadow-lg gap-2 flex-wrap">
+    
+    <!-- Title & Audio/Accessibility Toggles -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <div class="flex items-center bg-yellow-400 text-amber-950 px-3 py-1.5 rounded-2xl border-2 border-white font-black text-xs sm:text-base shadow">
+        🚂 <span class="hidden sm:inline ml-1">Magic Letter Train: SQUARE</span>
+      </div>
+
+      <button id="btnVoiceRepeat" onclick="repeatInstruction()" class="bg-blue-500 hover:bg-blue-600 active:scale-95 text-white p-2 rounded-2xl border-2 border-white shadow text-base sm:text-lg flex items-center justify-center transition" title="Repeat Audio Instruction" aria-label="Repeat Audio Instruction">
+        🔊
+      </button>
+
+      <button id="btnVoiceToggle" onclick="toggleVoice()" class="bg-pink-500 hover:bg-pink-600 active:scale-95 text-white p-2 rounded-2xl border-2 border-white shadow text-base sm:text-lg flex items-center justify-center transition" title="Toggle Voice ON/OFF" aria-label="Toggle Voice">
+        🎤
+      </button>
+
+      <button id="btnMusicToggle" onclick="toggleMusic()" class="bg-purple-500 hover:bg-purple-600 active:scale-95 text-white p-2 rounded-2xl border-2 border-white shadow text-base sm:text-lg flex items-center justify-center transition" title="Toggle Music ON/OFF" aria-label="Toggle Music">
+        🎵
+      </button>
+
+      <button id="btnSfxToggle" onclick="toggleSfx()" class="bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white p-2 rounded-2xl border-2 border-white shadow text-base sm:text-lg flex items-center justify-center transition" title="Toggle Sound Effects ON/OFF" aria-label="Toggle Sound Effects">
+        🔔
+      </button>
+
+      <button id="btnFireworksSfxToggle" onclick="toggleFireworksSfx()" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white p-2 rounded-2xl border-2 border-white shadow text-base sm:text-lg flex items-center justify-center transition" title="Toggle Fireworks Sound Effects ON/OFF" aria-label="Toggle Fireworks Sound Effects">
+        🎆
+      </button>
+
+      <button id="btnMotionToggle" onclick="toggleMotion()" class="bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white px-2.5 py-1.5 rounded-2xl border-2 border-white shadow text-xs sm:text-sm font-bold transition" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion">
+        ⚡ Motion
+      </button>
+    </div>
+
+    <!-- Star Counter & Progress Tracker -->
+    <div class="flex items-center gap-1 sm:gap-2 bg-sky-900/45 px-3 py-1.5 rounded-2xl border-2 border-white/80 shadow">
+      <span id="questionCounter" class="text-white font-extrabold text-xs sm:text-base mr-1">1/10</span>
+      <div id="starContainer" class="flex items-center gap-0.5 sm:gap-1" aria-label="Progress Stars">
+        <!-- 10 Stars dynamically created -->
+      </div>
+    </div>
+  </header>
+
+  <!-- CAPTION BANNER FOR ACCESSIBILITY -->
+  <div id="captionBanner" role="status" aria-live="polite" class="relative z-30 w-full px-4 py-1.5 bg-amber-300 border-b-2 border-amber-400 text-amber-950 text-center font-extrabold text-sm sm:text-lg shadow-inner flex items-center justify-center gap-2 transition-all">
+    <span>💬</span> <span id="captionText">All aboard! Can you find the missing letter in SQUARE?</span>
+  </div>
+
+  <!-- MAIN SCENERY & GAME WORLD -->
+  <main class="relative flex-1 w-full flex flex-col justify-between overflow-hidden">
+    
+    <!-- PARALLAX SCENERY CONTAINER -->
+    <div id="sceneryWorld" class="absolute inset-0 w-[260%] h-full bg-moving flex flex-col justify-between pointer-events-none">
+      
+      <!-- SKY, CLOUDS, BIRDS & RAINBOW STATION -->
+      <div id="skyLayer" class="relative w-full h-1/2 bg-gradient-to-b from-sky-400 via-sky-300 to-sky-200 overflow-hidden transition-colors duration-1000">
+        
+        <!-- Rainbow over Countryside -->
+        <svg class="absolute left-[18%] top-4 w-72 h-44 opacity-80" viewBox="0 0 200 120">
+          <path d="M 10 110 A 90 90 0 0 1 190 110" fill="none" stroke="#FF0000" stroke-width="8"/>
+          <path d="M 18 110 A 82 82 0 0 1 182 110" fill="none" stroke="#FF7F00" stroke-width="8"/>
+          <path d="M 26 110 A 74 74 0 0 1 174 110" fill="none" stroke="#FFFF00" stroke-width="8"/>
+          <path d="M 34 110 A 66 66 0 0 1 166 110" fill="none" stroke="#00FF00" stroke-width="8"/>
+          <path d="M 42 110 A 58 58 0 0 1 158 110" fill="none" stroke="#0000FF" stroke-width="8"/>
+          <path d="M 50 110 A 50 50 0 0 1 150 110" fill="none" stroke="#8B00FF" stroke-width="8"/>
+        </svg>
+
+        <!-- Magical Rainbow Station at Destination -->
+        <div class="absolute right-12 bottom-0 flex flex-col items-center">
+          <svg class="w-96 h-52" viewBox="0 0 240 130">
+            <path d="M 10 125 A 110 110 0 0 1 230 125" fill="none" stroke="#FF1744" stroke-width="9"/>
+            <path d="M 20 125 A 100 100 0 0 1 220 125" fill="none" stroke="#FF9100" stroke-width="9"/>
+            <path d="M 30 125 A 90 90 0 0 1 210 125" fill="none" stroke="#FFEA00" stroke-width="9"/>
+            <path d="M 40 125 A 80 80 0 0 1 200 125" fill="none" stroke="#00E676" stroke-width="9"/>
+            <path d="M 50 125 A 70 70 0 0 1 190 125" fill="none" stroke="#2979FF" stroke-width="9"/>
+            <path d="M 60 125 A 60 60 0 0 1 180 125" fill="none" stroke="#D500F9" stroke-width="9"/>
+            <rect x="65" y="75" width="110" height="50" rx="10" fill="#FFF9C4" stroke="#F59E0B" stroke-width="4"/>
+            <text x="120" y="106" font-size="14" font-weight="bold" fill="#B45309" text-anchor="middle">RAINBOW STATION</text>
+          </svg>
+        </div>
+
+        <!-- Bright Smiling Sun -->
+        <div class="absolute top-4 left-8 w-16 h-16 sm:w-20 sm:h-20 bg-yellow-300 rounded-full border-4 border-yellow-100 shadow-[0_0_35px_rgba(255,235,59,0.95)] animate-pulse flex items-center justify-center text-2xl">
+          ☀️
+        </div>
+
+        <!-- Flying Birds -->
+        <svg class="absolute top-12 left-[22%] w-12 h-6 text-sky-800 opacity-70 animate-bounce" viewBox="0 0 50 25">
+          <path d="M2 12 Q 12 2, 25 12 Q 38 2, 48 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="absolute top-8 left-[35%] w-9 h-5 text-sky-800 opacity-70 animate-bounce" style="animation-delay: 0.4s" viewBox="0 0 50 25">
+          <path d="M2 12 Q 12 2, 25 12 Q 38 2, 48 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="absolute top-14 left-[62%] w-11 h-6 text-sky-800 opacity-70 animate-bounce" style="animation-delay: 0.8s" viewBox="0 0 50 25">
+          <path d="M2 12 Q 12 2, 25 12 Q 38 2, 48 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Fluffy Clouds -->
+        <div class="absolute top-6 left-[15%] w-28 h-10 bg-white/90 rounded-full shadow-sm"></div>
+        <div class="absolute top-12 left-[48%] w-36 h-12 bg-white/90 rounded-full shadow-sm"></div>
+        <div class="absolute top-5 left-[78%] w-32 h-10 bg-white/90 rounded-full shadow-sm"></div>
+      </div>
+
+      <!-- COUNTRYSIDE HILLS & LANDSCAPE -->
+      <div class="relative w-full h-1/2 bg-emerald-400">
+        <!-- Rolling Hills Layer -->
+        <div class="absolute -top-16 left-0 w-full h-24 bg-emerald-300 rounded-[100%] scale-x-125"></div>
+        <div class="absolute -top-20 left-1/3 w-full h-28 bg-emerald-400 rounded-[100%] scale-x-150"></div>
+
+        <!-- Scenery Cluster 1 -->
+        <div class="absolute bottom-14 left-10 flex gap-7 items-end">
+          <svg class="w-16 h-28" viewBox="0 0 60 100">
+            <rect x="25" y="50" width="10" height="50" fill="#8B4513" rx="3"/>
+            <circle cx="30" cy="35" r="28" fill="#22C55E"/>
+            <circle cx="20" cy="25" r="18" fill="#4ADE80"/>
+          </svg>
+          <div class="flower-anim text-2xl">🌻</div>
+          <div class="flower-anim text-3xl" style="animation-delay: 0.5s">🌷</div>
+          <div class="flower-anim text-2xl" style="animation-delay: 1s">🌸</div>
+          <div class="rabbit-anim text-3xl">🐇</div>
+          <div class="text-2xl animate-bounce">🦋</div>
+        </div>
+
+        <!-- Scenery Cluster 2 -->
+        <div class="absolute bottom-14 left-[36%] flex gap-9 items-end">
+          <div class="flower-anim text-3xl">🌺</div>
+          <div class="flower-anim text-2xl" style="animation-delay: 0.7s">🌼</div>
+          <div class="text-2xl animate-pulse">🦋</div>
+          <svg class="w-20 h-32" viewBox="0 0 60 100">
+            <rect x="25" y="50" width="10" height="50" fill="#8B4513" rx="3"/>
+            <circle cx="30" cy="35" r="30" fill="#16A34A"/>
+            <circle cx="38" cy="28" r="16" fill="#4ADE80"/>
+          </svg>
+          <div class="text-3xl animate-bounce">🐿️</div>
+        </div>
+
+        <!-- Scenery Cluster 3 -->
+        <div class="absolute bottom-14 left-[64%] flex gap-8 items-end">
+          <div class="rabbit-anim text-3xl" style="animation-delay: 0.8s">🐇</div>
+          <div class="flower-anim text-3xl">🌸</div>
+          <div class="flower-anim text-3xl" style="animation-delay: 0.3s">🌻</div>
+          <svg class="w-16 h-28" viewBox="0 0 60 100">
+            <rect x="25" y="50" width="10" height="50" fill="#8B4513" rx="3"/>
+            <circle cx="30" cy="35" r="28" fill="#22C55E"/>
+          </svg>
+          <div class="text-3xl animate-bounce" style="animation-delay: 0.3s">🦔</div>
+        </div>
+
+        <!-- Scenery Cluster 4 (Near Rainbow Station) -->
+        <div class="absolute bottom-14 right-24 flex gap-6 items-end">
+          <div class="flower-anim text-3xl">🌷</div>
+          <div class="rabbit-anim text-3xl">🐇</div>
+          <div class="text-3xl animate-bounce">🦊</div>
+          <div class="flower-anim text-3xl" style="animation-delay: 0.4s">🌻</div>
+        </div>
+
+        <!-- RAILWAY TRACKS -->
+        <div class="absolute bottom-0 left-0 w-full h-12 bg-stone-700 border-t-4 border-stone-800 flex items-center">
+          <div class="w-full h-full flex justify-between items-center px-1">
+            <div class="w-full h-full flex justify-between" id="railwaySleepers"></div>
+          </div>
+          <div class="absolute top-2 left-0 w-full h-2 bg-slate-300 border-y border-slate-500 shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAIN PRESENTATION LAYER (6 CARS: s - q - u - a - r - e + LOCOMOTIVE) -->
+    <div id="trainContainer" class="relative z-20 w-full max-w-7xl mx-auto mt-auto mb-5 px-2 flex justify-center items-end train-bouncing transition-all duration-1000">
+      
+      <svg id="magicTrainSvg" viewBox="0 0 1280 240" class="w-full h-auto drop-shadow-2xl overflow-visible" role="img" aria-label="Cartoon train spelling square">
+        
+        <defs>
+          <linearGradient id="locoGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF3366"/>
+            <stop offset="100%" stop-color="#CC0033"/>
+          </linearGradient>
+
+          <linearGradient id="car1Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF9900"/>
+            <stop offset="100%" stop-color="#E65C00"/>
+          </linearGradient>
+
+          <linearGradient id="car2Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#FFAB00"/>
+          </linearGradient>
+
+          <linearGradient id="car3Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00E676"/>
+            <stop offset="100%" stop-color="#00A843"/>
+          </linearGradient>
+
+          <linearGradient id="car4Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00B0FF"/>
+            <stop offset="100%" stop-color="#0077C2"/>
+          </linearGradient>
+
+          <linearGradient id="car5Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#AA00FF"/>
+            <stop offset="100%" stop-color="#6A00B0"/>
+          </linearGradient>
+
+          <linearGradient id="car6Grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF4081"/>
+            <stop offset="100%" stop-color="#C2185B"/>
+          </linearGradient>
+        </defs>
+
+        <!-- SMOKE PUFFS FROM ENGINE -->
+        <g id="smokeGroup" class="opacity-90">
+          <circle class="smoke-puff" cx="1150" cy="30" r="14" fill="#FFFFFF" opacity="0.85"/>
+          <circle class="smoke-puff smoke-puff-2" cx="1130" cy="20" r="18" fill="#FFFFFF" opacity="0.85"/>
+          <circle class="smoke-puff smoke-puff-3" cx="1110" cy="10" r="22" fill="#FFFFFF" opacity="0.85"/>
+        </g>
+
+        <!-- CAR CONNECTOR COUPLERS -->
+        <g stroke="#333" stroke-width="6">
+          <line x1="175" y1="170" x2="205" y2="170" />
+          <line x1="355" y1="170" x2="385" y2="170" />
+          <line x1="535" y1="170" x2="565" y2="170" />
+          <line x1="715" y1="170" x2="745" y2="170" />
+          <line x1="895" y1="170" x2="925" y2="170" />
+          <line x1="1075" y1="170" x2="1105" y2="170" />
+        </g>
+
+        <!-- TRAIN CAR 1: 's' -->
+        <g id="car-0" class="train-car">
+          <rect x="25" y="90" width="150" height="95" rx="16" fill="url(#car1Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="35" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-0" x="100" y="158" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">s</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="60" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="60" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="140" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="140" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- TRAIN CAR 2: 'q' -->
+        <g id="car-1" class="train-car">
+          <rect x="205" y="90" width="150" height="95" rx="16" fill="url(#car2Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="215" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-1" x="280" y="154" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">q</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="240" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="240" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="320" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="320" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- TRAIN CAR 3: 'u' -->
+        <g id="car-2" class="train-car">
+          <rect x="385" y="90" width="150" height="95" rx="16" fill="url(#car3Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="395" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-2" x="460" y="158" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">u</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="420" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="420" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="500" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="500" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- TRAIN CAR 4: 'a' -->
+        <g id="car-3" class="train-car">
+          <rect x="565" y="90" width="150" height="95" rx="16" fill="url(#car4Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="575" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-3" x="640" y="158" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">a</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="600" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="600" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="680" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="680" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- TRAIN CAR 5: 'r' -->
+        <g id="car-4" class="train-car">
+          <rect x="745" y="90" width="150" height="95" rx="16" fill="url(#car5Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="755" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-4" x="820" y="158" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">r</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="780" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="780" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="860" cy="190" r="18" fill="#333" stroke="#FFD700" stroke-width="4"/>
+            <circle cx="860" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- TRAIN CAR 6: 'e' -->
+        <g id="car-5" class="train-car">
+          <rect x="925" y="90" width="150" height="95" rx="16" fill="url(#car6Grad)" stroke="#FFFFFF" stroke-width="4"/>
+          <rect x="935" y="100" width="130" height="75" rx="10" fill="#FFFFFF" opacity="0.25"/>
+          <text id="letter-car-5" x="1000" y="158" font-size="70" font-weight="bold" fill="#FFFFFF" text-anchor="middle" filter="drop-shadow(0px 3px 2px rgba(0,0,0,0.4))">e</text>
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="960" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="960" cy="190" r="6" fill="#FFF"/>
+            <circle class="wheel" cx="1040" cy="190" r="18" fill="#333" stroke="#FF3366" stroke-width="4"/>
+            <circle cx="1040" cy="190" r="6" fill="#FFF"/>
+          </g>
+        </g>
+
+        <!-- SMILING LOCOMOTIVE ENGINE -->
+        <g id="locomotive">
+          <!-- Engine Cabin -->
+          <rect x="1105" y="60" width="130" height="125" rx="12" fill="url(#locoGrad)" stroke="#FFFFFF" stroke-width="4"/>
+          <!-- Roof -->
+          <path d="M 1095 60 L 1245 60 L 1225 45 L 1115 45 Z" fill="#FFCC00" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- Chimney Stack -->
+          <rect x="1155" y="30" width="24" height="35" fill="#333" rx="4"/>
+          <rect x="1149" y="25" width="36" height="10" fill="#FFD700" rx="3"/>
+          <!-- Front Nose Buffer -->
+          <path d="M 1235 110 L 1265 130 L 1235 170 Z" fill="#FF9900" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- Cute Friendly Window & Eye Face -->
+          <rect x="1125" y="75" width="50" height="45" rx="8" fill="#E0F7FA" stroke="#00ACC1" stroke-width="3"/>
+          <!-- Blinking Eyes -->
+          <g class="loco-eye">
+            <circle cx="1140" cy="95" r="7" fill="#333"/>
+            <circle cx="1142" cy="93" r="2.5" fill="#FFF"/>
+          </g>
+          <g class="loco-eye">
+            <circle cx="1160" cy="95" r="7" fill="#333"/>
+            <circle cx="1162" cy="93" r="2.5" fill="#FFF"/>
+          </g>
+          <!-- Rosy Cheeks -->
+          <circle cx="1133" cy="105" r="4" fill="#FF80AB" opacity="0.8"/>
+          <circle cx="1167" cy="105" r="4" fill="#FF80AB" opacity="0.8"/>
+          <!-- Big Smile -->
+          <path d="M 1140 108 Q 1150 118 1160 108" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Waving Animal Friend on Engine Window -->
+          <text x="1190" y="112" font-size="32">🐶</text>
+
+          <!-- Big Locomotive Wheels -->
+          <g class="wheel-group spinning-wheels">
+            <circle class="wheel" cx="1135" cy="188" r="22" fill="#333" stroke="#FFD700" stroke-width="5"/>
+            <circle cx="1135" cy="188" r="7" fill="#FFF"/>
+            <circle class="wheel" cx="1205" cy="188" r="22" fill="#333" stroke="#FFD700" stroke-width="5"/>
+            <circle cx="1205" cy="188" r="7" fill="#FFF"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM INTERACTIVE CHOICE AREA -->
+  <footer class="relative z-30 w-full px-4 pb-6 pt-2 bg-gradient-to-t from-emerald-900/40 to-transparent flex flex-col items-center gap-3">
+    
+    <!-- Question Instruction Banner -->
+    <div class="bg-white/95 border-4 border-yellow-400 px-6 py-2 rounded-3xl shadow-xl flex items-center gap-3 transform -rotate-1">
+      <span class="text-2xl sm:text-3xl">❓</span>
+      <h2 id="instructionText" class="text-amber-900 text-lg sm:text-2xl font-bold tracking-wide">
+        Which letter is missing?
+      </h2>
+    </div>
+
+    <!-- 3 Large Choice Buttons -->
+    <div id="choicesContainer" class="flex justify-center items-center gap-4 sm:gap-8 w-full max-w-xl my-1">
+      <!-- Buttons populated dynamically -->
+    </div>
+  </footer>
+
+  <!-- WELCOME OVERLAY MODAL -->
+  <div id="welcomeModal" class="fixed inset-0 z-50 bg-sky-900/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-yellow-300 via-amber-200 to-orange-300 border-8 border-white rounded-3xl p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl relative overflow-hidden transform transition-all scale-100">
+      
+      <div class="text-5xl sm:text-6xl mb-2 animate-bounce">🚂🌈</div>
+      
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-amber-950 mb-2 drop-shadow-sm">
+        ALL ABOARD THE MAGIC LETTER TRAIN!
+      </h1>
+      
+      <p class="text-base sm:text-xl text-amber-900 font-bold mb-6">
+        Can you find the missing letter in <span class="text-red-600 underline decoration-wavy">SQUARE</span>?
+      </p>
+
+      <button id="btnStartGame" onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-extrabold text-2xl sm:text-3xl rounded-2xl border-4 border-white shadow-xl transform active:scale-95 transition-all cursor-pointer">
+        🎮 PLAY
+      </button>
+
+      <p class="text-xs sm:text-sm text-amber-800 font-semibold mt-4">
+        Fun & Easy Learning for KG2 ⭐ Ages 5–6
+      </p>
+    </div>
+  </div>
+
+  <!-- FINAL GRAND FIREWORKS & VICTORY OVERLAY MODAL -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-purple-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-yellow-200 via-pink-200 to-purple-300 border-8 border-yellow-300 rounded-3xl p-6 sm:p-8 max-w-xl w-full text-center shadow-2xl relative overflow-hidden">
+      
+      <!-- Decorative Static Celebration Icons (Always visible, especially helpful in Reduced Motion) -->
+      <div class="flex justify-between items-center text-3xl sm:text-4xl mb-1 px-2">
+        <span>🎈</span>
+        <span>✨</span>
+        <span>🐰</span>
+        <span>✨</span>
+        <span>🎈</span>
+      </div>
+
+      <!-- Big Golden Trophy -->
+      <div class="text-6xl sm:text-7xl mb-2 trophy-anim inline-block">🏆</div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-purple-900 mb-2 drop-shadow-md">
+        🎉 CONGRATULATIONS! 🎉
+      </h1>
+
+      <div class="text-xl sm:text-3xl font-extrabold text-amber-900 bg-yellow-300/95 px-4 py-2 rounded-2xl border-4 border-amber-400 inline-block my-2 shadow">
+        🌟 YOU ARE A SUPER STAR! 🌟
+      </div>
+
+      <p class="text-lg sm:text-2xl font-black text-pink-900 my-2">
+        🚂 YOU COMPLETED ALL 10 QUESTIONS! 🚂
+      </p>
+
+      <p class="text-base sm:text-lg text-purple-900 font-bold mb-6">
+        You learned how to spell <span class="font-extrabold text-red-600">s - q - u - a - r - e</span>!
+      </p>
+
+      <button onclick="restartGame()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-2xl sm:text-3xl rounded-2xl border-4 border-white shadow-2xl transform active:scale-95 transition-all cursor-pointer">
+        🔄 PLAY AGAIN
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC, AUDIO & FIREWORKS ENGINE -->
+  <script>
+    /* ===================================================================
+       GAME STATE & QUESTION DATA FOR "SQUARE" (6 LETTERS)
+       =================================================================== */
+    const TOTAL_QUESTIONS = 10;
+    const wordLetters = ['s', 'q', 'u', 'a', 'r', 'e'];
+
+    // 10 Interactive Questions for "square"
+    const questions = [
+      { missingIdx: 0, targetLetter: 's', options: ['s', 'c', 'z'] },
+      { missingIdx: 1, targetLetter: 'q', options: ['q', 'p', 'g'] },
+      { missingIdx: 2, targetLetter: 'u', options: ['u', 'o', 'v'] },
+      { missingIdx: 3, targetLetter: 'a', options: ['a', 'e', 'o'] },
+      { missingIdx: 4, targetLetter: 'r', options: ['r', 'n', 'l'] },
+      { missingIdx: 5, targetLetter: 'e', options: ['e', 'i', 'a'] },
+      { missingIdx: 0, targetLetter: 's', options: ['s', 'f', 't'] },
+      { missingIdx: 1, targetLetter: 'q', options: ['q', 'd', 'b'] },
+      { missingIdx: 3, targetLetter: 'a', options: ['a', 'u', 'i'] },
+      { missingIdx: 5, targetLetter: 'e', options: ['e', 'o', 'u'] }
+    ];
+
+    // Sky tints as the train journeys toward Rainbow Station
+    const skyThemes = [
+      'from-sky-400 via-sky-300 to-sky-200',
+      'from-cyan-400 via-sky-300 to-amber-100',
+      'from-blue-400 via-sky-300 to-emerald-100',
+      'from-indigo-400 via-sky-300 to-pink-100',
+      'from-sky-400 via-teal-200 to-yellow-100',
+      'from-blue-500 via-cyan-300 to-sky-100',
+      'from-sky-400 via-indigo-200 to-amber-100',
+      'from-cyan-500 via-sky-300 to-lime-100',
+      'from-blue-400 via-purple-200 to-pink-100',
+      'from-indigo-500 via-pink-300 to-amber-200'
+    ];
+
+    // Motivational Praises List
+    const motivationalPraises = [
+      "WOW! AMAZING!",
+      "SUPER JOB!",
+      "YOU ARE A STAR!",
+      "FANTASTIC!",
+      "BRILLIANT!",
+      "HOORAY! YOU DID IT!",
+      "KEEP GOING, SUPERSTAR!",
+      "YOU'RE DOING GREAT!",
+      "AWESOME!",
+      "I'M SO PROUD OF YOU!"
+    ];
+
+    let currentQuestionIdx = 0;
+    let voiceEnabled = true;
+    let musicEnabled = true;
+    let sfxEnabled = true;
+    let fireworksSfxEnabled = true;
+    let isReducedMotion = false;
+    let isTransitioning = false;
+    let bgWorldPos = 0;
+
+    /* ===================================================================
+       WEB AUDIO API SYNTHESIZER (Sounds, Music, Audio Ducking)
+       =================================================================== */
+    let audioCtx = null;
+    let bgMusicInterval = null;
+    let isDucked = false;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function setAudioDucking(duck) {
+      isDucked = duck;
+    }
+
+    // Play synthesized train whistle "Choo Choo!"
+    function playWhistleSound() {
+      if (!sfxEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      
+      // Two "Choo" blasts
+      [0, 0.28].forEach((offset) => {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+
+        osc1.frequency.setValueAtTime(440, now + offset);
+        osc1.frequency.exponentialRampToValueAtTime(554.37, now + offset + 0.08);
+
+        osc2.frequency.setValueAtTime(554.37, now + offset);
+        osc2.frequency.exponentialRampToValueAtTime(659.25, now + offset + 0.08);
+
+        gain.gain.setValueAtTime(0.01, now + offset);
+        gain.gain.linearRampToValueAtTime(0.18, now + offset + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.24);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now + offset);
+        osc2.start(now + offset);
+        osc1.stop(now + offset + 0.25);
+        osc2.stop(now + offset + 0.25);
+      });
+    }
+
+    // Sparkle / Chime Sound for Correct Answer
+    function playSparkleSound() {
+      if (!sfxEnabled || !audioCtx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const now = audioCtx.currentTime + (idx * 0.08);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.25);
+      });
+    }
+
+    // Gentle Wrong Answer Sound
+    function playWrongSound() {
+      if (!sfxEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.28);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+
+    // Child-Friendly Gentle Synthesized Fireworks Pop Sound
+    function playFireworkPopSound() {
+      if (!fireworksSfxEnabled || !sfxEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320 + Math.random() * 200, now);
+      osc.frequency.exponentialRampToValueAtTime(80, now + 0.16);
+
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.16);
+
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(880 + Math.random() * 440, now + 0.05);
+      osc2.frequency.exponentialRampToValueAtTime(1320, now + 0.25);
+
+      gain2.gain.setValueAtTime(0.04, now + 0.05);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+
+      osc2.start(now + 0.05);
+      osc2.stop(now + 0.25);
+    }
+
+    // Bouncy Background Melody Loop with Audio Ducking Support
+    function startBackgroundMusic() {
+      if (bgMusicInterval) clearInterval(bgMusicInterval);
+      const notes = [261.63, 329.63, 392.00, 329.63, 349.23, 440.00, 392.00, 293.66];
+      let step = 0;
+
+      bgMusicInterval = setInterval(() => {
+        if (!musicEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+        const targetVol = isDucked ? 0.007 : 0.028;
+
+        gain.gain.setValueAtTime(targetVol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.22);
+        step++;
+      }, 360);
+    }
+
+    /* ===================================================================
+       SPEECH SYNTHESIS & CAPTION BANNER ENGINE
+       =================================================================== */
+    function speakText(text, onEndCallback = null) {
+      document.getElementById('captionText').innerText = text;
+
+      if (!voiceEnabled || !('speechSynthesis' in window)) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.pitch = 1.25;
+      utterance.lang = 'en-US';
+
+      const voices = window.speechSynthesis.getVoices();
+      const sweetVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Female') || v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Karen')));
+      if (sweetVoice) utterance.voice = sweetVoice;
+
+      setAudioDucking(true);
+
+      utterance.onend = () => {
+        setAudioDucking(false);
+        if (onEndCallback) onEndCallback();
+      };
+
+      utterance.onerror = () => {
+        setAudioDucking(false);
+        if (onEndCallback) onEndCallback();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /* ===================================================================
+       UI & GAME CONTROLS
+       =================================================================== */
+    function initStars() {
+      const container = document.getElementById('starContainer');
+      container.innerHTML = '';
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const star = document.createElement('span');
+        star.id = `star-${i}`;
+        star.className = 'text-base sm:text-xl text-gray-300/80 transition-transform duration-300';
+        star.innerText = '★';
+        container.appendChild(star);
+      }
+    }
+
+    function initRailwaySleepers() {
+      const container = document.getElementById('railwaySleepers');
+      container.innerHTML = '';
+      for (let i = 0; i < 65; i++) {
+        const sleeper = document.createElement('div');
+        sleeper.className = 'w-2 h-10 bg-amber-900 border-x border-black/40';
+        container.appendChild(sleeper);
+      }
+    }
+
+    function startGame() {
+      initAudioContext();
+      // Unlock SpeechSynthesis cleanly on user interaction for iOS/iPadOS
+      if ('speechSynthesis' in window) {
+        const unlockUtterance = new SpeechSynthesisUtterance('');
+        window.speechSynthesis.speak(unlockUtterance);
+      }
+      document.getElementById('welcomeModal').classList.add('hidden');
+      startBackgroundMusic();
+      playWhistleSound();
+      loadQuestion(0);
+    }
+
+    function loadQuestion(idx) {
+      isTransitioning = false;
+      currentQuestionIdx = idx;
+      const q = questions[idx];
+
+      // Update question counter text
+      document.getElementById('questionCounter').innerText = `${idx + 1}/${TOTAL_QUESTIONS}`;
+
+      // Update subtle sky tint per question
+      const skyLayer = document.getElementById('skyLayer');
+      skyLayer.className = `relative w-full h-1/2 bg-gradient-to-b ${skyThemes[idx % skyThemes.length]} overflow-hidden transition-colors duration-1000`;
+
+      // Reset all 6 train car letters
+      for (let i = 0; i < wordLetters.length; i++) {
+        const letterElem = document.getElementById(`letter-car-${i}`);
+        const carElem = document.getElementById(`car-${i}`);
+        
+        carElem.classList.remove('pulsing-slot');
+
+        if (i === q.missingIdx) {
+          letterElem.textContent = '?';
+          letterElem.setAttribute('fill', '#FFD700');
+          carElem.classList.add('pulsing-slot');
+        } else {
+          letterElem.textContent = wordLetters[i];
+          letterElem.setAttribute('fill', '#FFFFFF');
+        }
+      }
+
+      // Generate shuffled choice buttons
+      const choicesContainer = document.getElementById('choicesContainer');
+      choicesContainer.innerHTML = '';
+
+      const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+      const btnStyles = ['btn-choice', 'btn-choice-blue', 'btn-choice-green', 'btn-choice-purple'];
+
+      shuffledOptions.forEach((letter, btnIdx) => {
+        const btn = document.createElement('button');
+        const colorClass = btnStyles[btnIdx % btnStyles.length];
+        
+        btn.className = `${colorClass} w-20 h-20 sm:w-24 sm:h-24 rounded-3xl text-white font-black text-4xl sm:text-5xl flex items-center justify-center border-4 border-white cursor-pointer transform active:scale-90 transition-transform`;
+        btn.innerText = letter;
+        btn.setAttribute('aria-label', `Letter ${letter}`);
+        
+        btn.onclick = () => handleChoice(letter.toLowerCase(), btn, q);
+
+        choicesContainer.appendChild(btn);
+      });
+
+      // Announce question
+      speakText("Which letter is missing?");
+    }
+
+    function handleChoice(selectedLetter, btnElement, q) {
+      if (isTransitioning) return;
+
+      if (selectedLetter.toLowerCase() === q.targetLetter.toLowerCase()) {
+        // CORRECT ANSWER
+        isTransitioning = true;
+        playSparkleSound();
+        playWhistleSound();
+
+        // Fill letter into missing train car
+        const missingCarText = document.getElementById(`letter-car-${q.missingIdx}`);
+        missingCarText.textContent = q.targetLetter;
+        missingCarText.setAttribute('fill', '#FFFFFF');
+        
+        const carElem = document.getElementById(`car-${q.missingIdx}`);
+        carElem.classList.remove('pulsing-slot');
+        carElem.classList.add('wiggle-anim');
+
+        // Light up star
+        const star = document.getElementById(`star-${currentQuestionIdx}`);
+        if (star) {
+          star.className = 'text-base sm:text-xl text-yellow-300 drop-shadow-[0_0_8px_rgba(255,235,59,1)] scale-125';
+          star.style.animation = 'starPop 0.5s ease-out forwards';
+        }
+
+        // Advance parallax countryside toward Rainbow Station
+        bgWorldPos -= 6;
+        document.getElementById('sceneryWorld').style.transform = `translateX(${bgWorldPos}%)`;
+
+        // Pick Random Motivational Praise & pronounce letter + completed word "square"
+        const praise = motivationalPraises[Math.floor(Math.random() * motivationalPraises.length)];
+        speakText(`${praise} ${selectedLetter}! Square!`);
+
+        // Advance to next question or trigger grand fireworks celebration
+        setTimeout(() => {
+          carElem.classList.remove('wiggle-anim');
+          if (currentQuestionIdx + 1 < TOTAL_QUESTIONS) {
+            loadQuestion(currentQuestionIdx + 1);
+          } else {
+            triggerGrandFireworksCelebration();
+          }
+        }, 2800);
+
+      } else {
+        // INCORRECT ANSWER
+        playWrongSound();
+        btnElement.classList.add('wiggle-anim');
+        speakText("Oops! Try again! You can do it!");
+
+        setTimeout(() => {
+          btnElement.classList.remove('wiggle-anim');
+        }, 600);
+      }
+    }
+
+    function repeatInstruction() {
+      speakText("Which letter is missing in square?");
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('btnVoiceToggle');
+      btn.classList.toggle('bg-gray-500', !voiceEnabled);
+      if (!voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        setAudioDucking(false);
+      }
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      const btn = document.getElementById('btnMusicToggle');
+      btn.classList.toggle('bg-gray-500', !musicEnabled);
+      if (musicEnabled) startBackgroundMusic();
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('btnSfxToggle');
+      btn.classList.toggle('bg-gray-500', !sfxEnabled);
+    }
+
+    function toggleFireworksSfx() {
+      fireworksSfxEnabled = !fireworksSfxEnabled;
+      const btn = document.getElementById('btnFireworksSfxToggle');
+      btn.classList.toggle('bg-gray-500', !fireworksSfxEnabled);
+    }
+
+    function toggleMotion() {
+      isReducedMotion = !isReducedMotion;
+      document.body.classList.toggle('reduced-motion', isReducedMotion);
+      const btn = document.getElementById('btnMotionToggle');
+      btn.classList.toggle('bg-gray-600', isReducedMotion);
+    }
+
+    /* ===================================================================
+       SPECTACULAR FIREWORKS & RAINBOW STATION CELEBRATION
+       =================================================================== */
+    let isCelebrating = false;
+
+    function triggerGrandFireworksCelebration() {
+      isCelebrating = true;
+      playWhistleSound();
+      playSparkleSound();
+
+      // Show Victory Modal Overlay
+      document.getElementById('victoryModal').classList.remove('hidden');
+
+      // Grand Final Enthusiastic Voice Announcement
+      speakText("WOOOOOW! CONGRATULATIONS, SUPERSTAR! YOU DID IT! YOU COMPLETED ALL TEN QUESTIONS! YOU ARE AMAZING! HIP HIP HOORAY!");
+
+      // Launch Canvas Fireworks, Confetti, Balloons & Stars System
+      startFireworksEngine();
+    }
+
+    function restartGame() {
+      isCelebrating = false;
+      document.getElementById('victoryModal').classList.add('hidden');
+      bgWorldPos = 0;
+      document.getElementById('sceneryWorld').style.transform = `translateX(0%)`;
+      initStars();
+      loadQuestion(0);
+    }
+
+    // Canvas Fireworks, Confetti & Floating Balloons Particle Engine
+    function startFireworksEngine() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const fireworks = [];
+      const particles = [];
+      const confetti = [];
+      const balloons = [];
+      const colors = ['#FF1493', '#AA00FF', '#00BFFF', '#FFD700', '#00E676'];
+
+      // Seed initial confetti and floating balloons
+      for (let i = 0; i < 65; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 2.5 + 1.5,
+          vx: Math.random() * 2 - 1,
+          rot: Math.random() * Math.PI * 2
+        });
+      }
+
+      for (let i = 0; i < 14; i++) {
+        balloons.push({
+          x: Math.random() * (canvas.width - 60) + 30,
+          y: canvas.height + Math.random() * 300,
+          r: 18 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 1.4 + Math.random() * 1.2,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+
+      function createFirework() {
+        if (isReducedMotion) return;
+        const targetX = Math.random() * (canvas.width - 120) + 60;
+        const targetY = Math.random() * (canvas.height * 0.45) + 50;
+        fireworks.push({
+          x: Math.random() * canvas.width,
+          y: canvas.height,
+          targetX: targetX,
+          targetY: targetY,
+          speed: 7 + Math.random() * 3,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+        playFireworkPopSound();
+      }
+
+      function explode(x, y, color) {
+        const count = 48;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 / count) * i;
+          const speed = Math.random() * 5.5 + 2;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: color,
+            size: Math.random() * 4.5 + 2
+          });
+        }
+      }
+
+      let frameCount = 0;
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (isReducedMotion) {
+          // Static colorful celebration stars & balloons for reduced motion mode
+          balloons.forEach((b, idx) => {
+            const bx = ((idx + 1) / (balloons.length + 1)) * canvas.width;
+            const by = 90 + (idx % 3) * 45;
+            ctx.beginPath();
+            ctx.ellipse(bx, by, b.r * 0.85, b.r, 0, 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.fill();
+          });
+          if (isCelebrating) return;
+        }
+
+        if (frameCount % 26 === 0 && isCelebrating) {
+          createFirework();
+        }
+        frameCount++;
+
+        // Update Floating Balloons
+        balloons.forEach(b => {
+          b.y -= b.vy;
+          b.wobble += 0.04;
+          const drawX = b.x + Math.sin(b.wobble) * 12;
+          if (b.y < -50) b.y = canvas.height + 50;
+
+          ctx.beginPath();
+          ctx.moveTo(drawX, b.y + b.r);
+          ctx.lineTo(drawX, b.y + b.r + 24);
+          ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(drawX, b.y, b.r * 0.85, b.r, 0, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.fill();
+        });
+
+        // Update Falling Confetti
+        confetti.forEach(c => {
+          c.y += c.vy;
+          c.x += c.vx;
+          c.rot += 0.05;
+          if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        });
+
+        // Update Fireworks Rockets
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          const dx = fw.targetX - fw.x;
+          const dy = fw.targetY - fw.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          fw.x += (dx / dist) * fw.speed;
+          fw.y += (dy / dist) * fw.speed;
+
+          ctx.beginPath();
+          ctx.arc(fw.x, fw.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = fw.color;
+          ctx.fill();
+
+          if (dist < 10) {
+            explode(fw.targetX, fw.targetY, fw.color);
+            fireworks.splice(i, 1);
+          }
+        }
+
+        // Update Exploded Sparkle Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.alpha -= 0.015;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          }
+        }
+
+        if (isCelebrating) {
+          requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      render();
+    }
+
+    /* ===================================================================
+       KEYBOARD & RESIZE ACCESSIBILITY SUPPORT
+       =================================================================== */
+    window.addEventListener('keydown', (e) => {
+      const choices = document.querySelectorAll('#choicesContainer button');
+      if (e.key === '1' && choices[0]) choices[0].click();
+      if (e.key === '2' && choices[1]) choices[1].click();
+      if (e.key === '3' && choices[2]) choices[2].click();
+      if (e.key === 'r' || e.key === 'R') repeatInstruction();
+    });
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('fireworksCanvas');
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    window.onload = function() {
+      initStars();
+      initRailwaySleepers();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {};
+      }
+    };
+  </script>
+</body>
+</html>
