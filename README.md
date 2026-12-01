@@ -1,2 +1,0 @@
-# CPS-GAME3
-Game
